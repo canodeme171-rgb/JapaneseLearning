@@ -1,7 +1,7 @@
 <template>
   <section class="banner">
-    <h1>Khám phá khóa học trực tuyến 🌸</h1>
-    <p>Học tập mọi lúc, mọi nơi cùng J-Learning!</p>
+    <h1>Explore online courses</h1>
+    <p>Learn anytime, anywhere with J-Learning!</p>
   </section>
 </template>
 

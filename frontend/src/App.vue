@@ -1,7 +1,13 @@
 <template>
-  <div id="app">
+  <div id="app" class="app-shell">
     <Navbar />
-    <router-view />
+    <main class="app-main">
+      <router-view v-slot="{ Component, route }">
+        <Transition name="route-fade" mode="out-in">
+          <component :is="Component" :key="route.fullPath" />
+        </Transition>
+      </router-view>
+    </main>
     <Footer />
   </div>
 </template>

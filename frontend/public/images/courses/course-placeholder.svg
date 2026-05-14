@@ -1,0 +1,17 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" rx="40" fill="#FFF4F9"/>
+  <rect x="48" y="48" width="1104" height="704" rx="36" fill="url(#paint0_linear)"/>
+  <rect x="120" y="150" width="220" height="58" rx="29" fill="white" fill-opacity="0.9"/>
+  <text x="160" y="188" fill="#A82C67" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="2">KOTOBA</text>
+  <text x="120" y="330" fill="#57213F" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="700">Course</text>
+  <text x="120" y="418" fill="#57213F" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="700">Preview</text>
+  <text x="120" y="480" fill="#7A6271" font-family="Segoe UI, Arial, sans-serif" font-size="28">Course artwork is ready to be replaced with your own image at any time.</text>
+  <circle cx="940" cy="240" r="150" fill="#FFE0EE"/>
+  <circle cx="1010" cy="380" r="86" fill="#FFD0E5"/>
+  <defs>
+    <linearGradient id="paint0_linear" x1="88" y1="96" x2="1112" y2="704" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE6F2"/>
+      <stop offset="1" stop-color="#FFFDFE"/>
+    </linearGradient>
+  </defs>
+</svg>

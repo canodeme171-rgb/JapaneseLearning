@@ -1,6 +1,6 @@
 <template>
   <section class="featured">
-    <h2>🌸 Khóa học nổi bật</h2>
+    <h2>Featured Courses</h2>
     <div class="course-grid">
       <div
         class="course-card"
@@ -15,9 +15,9 @@
         <div class="course-info">
           <h3>{{ course.title }}</h3>
           <p>{{ course.description }}</p>
-          <p class="price">{{ course.price.toLocaleString() }}đ</p>
+          <p class="price">{{ course.price.toLocaleString() }} VND</p>
           <button class="buy-btn" @click="goToCourse(course.id)">
-            Mua ngay
+            Enroll Now
           </button>
         </div>
       </div>
@@ -40,7 +40,7 @@ export default {
       const res = await api.get("/courses/featured");
       this.featuredCourses = res.data;
     } catch (err) {
-      console.error("❌ Lỗi khi tải khóa học:", err);
+      console.error("Error loading featured courses:", err);
     }
   },
   methods: {

@@ -1,16 +1,18 @@
 <template>
   <div class="register-container">
     <div class="register-card">
-      <h2>Đăng ký tài khoản</h2>
+      <h2>Create an Account</h2>
       <form @submit.prevent="handleRegister">
-        <input type="text" v-model="name" placeholder="Họ và tên" required />
+        <input type="text" v-model="name" placeholder="Full name" required />
         <input type="email" v-model="email" placeholder="Email" required />
-        <input type="password" v-model="password" placeholder="Mật khẩu" required />
+        <input type="password" v-model="password" placeholder="Password" required />
 
-        <button type="submit" class="register-btn">Đăng ký</button>
+        <button type="submit" class="register-btn" :disabled="loading">
+          {{ loading ? "Creating account..." : "Register" }}
+        </button>
       </form>
 
-      <p>Đã có tài khoản? <router-link to="/login">Đăng nhập</router-link></p>
+      <p>Already have an account? <router-link to="/login">Login</router-link></p>
     </div>
   </div>
 </template>
@@ -24,10 +26,13 @@ export default {
       name: "",
       email: "",
       password: "",
+      loading: false,
     };
   },
   methods: {
     async handleRegister() {
+      this.loading = true;
+
       try {
         const res = await api.post("/auth/register", {
           name: this.name,
@@ -38,7 +43,9 @@ export default {
         alert(res.data.message);
         this.$router.push("/login");
       } catch (err) {
-        alert(err.response?.data?.message || "Lỗi khi đăng ký!");
+        alert(err.response?.data?.message || "Registration failed!");
+      } finally {
+        this.loading = false;
       }
     },
   },
@@ -91,7 +98,12 @@ export default {
   transition: 0.3s;
 }
 
-.register-btn:hover {
+.register-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.register-btn:hover:not(:disabled) {
   background-color: #e91e63;
 }
 </style>

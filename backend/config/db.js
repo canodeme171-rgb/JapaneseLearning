@@ -1,11 +1,16 @@
 import mongoose from "mongoose";
 
+const DEFAULT_MONGO_URI = "mongodb://127.0.0.1:27017/e_learning";
+
 const connectDB = async () => {
+  const mongoUri = process.env.MONGO_URI || DEFAULT_MONGO_URI;
+
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/e_learning");
-    console.log("✅ MongoDB connected successfully!");
+    await mongoose.connect(mongoUri);
+    console.log(`MongoDB connected successfully: ${mongoUri}`);
   } catch (error) {
-    console.error("❌ MongoDB connection failed:", error.message);
+    console.error("MongoDB connection failed:", error.message);
+    throw error;
   }
 };
 

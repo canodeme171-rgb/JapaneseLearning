@@ -3,15 +3,15 @@
     <img src="https://placehold.co/300x180" alt="course" />
     <h3>{{ title }}</h3>
     <p>{{ description }}</p>
-    <p class="price">{{ price }}₫</p>
-    <button>Mua ngay</button>
+    <p class="price">{{ price }} VND</p>
+    <button>Enroll Now</button>
   </div>
 </template>
 
 <script>
 export default {
-  props: ['title', 'description', 'price']
-}
+  props: ["title", "description", "price"],
+};
 </script>
 
 <style>

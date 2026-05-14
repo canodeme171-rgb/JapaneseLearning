@@ -12,14 +12,17 @@ export const protect = async (req, res, next) => {
       token = req.headers.authorization.split(" ")[1];
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
       req.user = await User.findById(decoded.id).select("-password");
+      if (!req.user) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
       next();
     } catch (error) {
       console.error(error);
-      res.status(401).json({ message: "Không có quyền truy cập" });
+      return res.status(401).json({ message: "Unauthorized" });
     }
   }
 
   if (!token) {
-    res.status(401).json({ message: "Không có token, từ chối truy cập" });
+    return res.status(401).json({ message: "No token provided, access denied" });
   }
 };

@@ -1,53 +1,58 @@
 <template>
   <div class="login-container">
     <div class="login-card">
-      <h2>Đăng nhập</h2>
+      <h2>Login</h2>
       <form @submit.prevent="handleLogin">
         <input type="email" v-model="email" placeholder="Email" required />
-        <input type="password" v-model="password" placeholder="Mật khẩu" required />
-        <button type="submit" class="login-btn">Đăng nhập</button>
+        <input type="password" v-model="password" placeholder="Password" required />
+        <button type="submit" class="login-btn" :disabled="loading">
+          {{ loading ? "Signing in..." : "Login" }}
+        </button>
       </form>
 
-      <p>Chưa có tài khoản? <router-link to="/register">Đăng ký</router-link></p>
+      <p>Don't have an account? <router-link to="/register">Register</router-link></p>
     </div>
   </div>
 </template>
 
 <script>
 import api from "../api/axios";
+import { setAuthSession } from "../stores/auth";
 
 export default {
   data() {
     return {
       email: "",
       password: "",
+      loading: false,
     };
   },
   methods: {
     async handleLogin() {
+      this.loading = true;
+
       try {
         const res = await api.post("/auth/login", {
           email: this.email,
           password: this.password,
         });
 
-        // ✅ Lưu token & thông tin user
-        localStorage.setItem("token", res.data.token);
-        localStorage.setItem("user", JSON.stringify(res.data.user));
+        setAuthSession({
+          token: res.data.token,
+          user: res.data.user,
+        });
 
-        // 🔔 Gửi tín hiệu để Navbar cập nhật user ngay
-        window.dispatchEvent(new Event("storage"));
+        alert("Login successful!");
 
-        alert("Đăng nhập thành công!");
-
-        // ✅ Điều hướng theo vai trò
         if (res.data.user.role === "admin") {
           this.$router.push("/admin/dashboard");
         } else {
-          this.$router.push("/");
+          this.$router.push("/profile");
         }
       } catch (err) {
-        alert(err.response?.data?.message || "Đăng nhập thất bại!");
+        alert(err.response?.data?.message || "Login failed!");
+      } finally {
+        this.loading = false;
       }
     },
   },
@@ -100,7 +105,12 @@ export default {
   transition: 0.3s;
 }
 
-.login-btn:hover {
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-btn:hover:not(:disabled) {
   background-color: #e91e63;
 }
 </style>
